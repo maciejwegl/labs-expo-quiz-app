@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  font-family: "Public Sans", Arial, sans-serif;
+  color: #0a0a0a;
+  background: #ebebeb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --panel-ink: #0a0a0a;
+  --panel-muted: #66666b;
+  --panel-line: rgba(10, 10, 10, 0.12);
+  --panel-accent: #d32f2f;
+  --panel-surface: #fff;
+  --panel-soft: #f4f4f4;
+  --panel-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, Menlo,
+    monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(2rem, 5vw, 4.5rem) max(1.25rem, calc((100vw - 1100px) / 2));
+  background: #ebebeb;
+}
+
+h1 {
+  width: min(100%, 1100px);
+  margin: 0 auto 2rem;
+  color: var(--panel-ink);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+h1::after {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  margin-top: 1.25rem;
+  background: var(--panel-accent);
+  content: "";
+}
+
+table {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  border: 1px solid var(--panel-line);
+  border-collapse: collapse;
+  background: var(--panel-surface);
+  box-shadow: 0 3px 7px rgb(0 0 0 / 8%);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--panel-line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--panel-surface);
+  color: var(--panel-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td {
+  color: #2c2c2c;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+tbody tr {
+  transition: background-color 160ms ease;
+}
+
+tbody tr:hover {
+  background: #f8f8f8;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td:first-child,
+td:last-child {
+  color: var(--panel-muted);
+  font-family: var(--panel-mono);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+td:nth-child(4),
+td:nth-child(5) {
+  overflow-wrap: anywhere;
+}
+
+td:nth-child(6) {
+  min-width: 17rem;
+  max-width: 34rem;
+  overflow-wrap: anywhere;
+}
+
+td[colspan] {
+  padding: 3rem 1rem;
+  color: var(--panel-muted);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 2rem 1rem;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 850px;
+  }
+}

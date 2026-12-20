@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require dirname(__DIR__, 4) . '/private/private_quiz/config.admin.php';
+require dirname(__DIR__, 4) . '/private/private_quiz/config_admin.php';
 
 $sql = "
 SELECT id, first_name, last_name, email, phone, open_answer, score, created_at
@@ -30,6 +30,7 @@ if (!$result) {
 
 <h1>Zakwalifikowane zgłoszenia</h1>
 
+<div class="table-scroll">
 <table>
     <thead>
         <tr>
@@ -60,6 +61,7 @@ if (!$result) {
         <?php endif; ?>
     </tbody>
 </table>
+</div>
 
 </body>
 </html>

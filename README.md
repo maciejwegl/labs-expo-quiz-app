@@ -32,10 +32,12 @@ public_html/
 private/
 └── private_quiz/
     ├── config.php
-    └── config.admin.php
+    └── config_admin.php
 ```
 
 The page links to `regulamin.pdf` in the application root; include this file in the deployment.
+
+The repository includes [`database/schema.sql`](./database/schema.sql) for creating the tables and [`database/seed.sql`](./database/seed.sql) for adding the quiz questions. Import the schema first, then the seed file. The seed contains quiz content only, no participant records.
 
 ## Local development
 
