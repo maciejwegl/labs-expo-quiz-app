@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz</title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins:400,500,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div id="header-bg" class="hero">
+          <div class="brand">
+            <div id="abiotech-logo" class="logo">
+              <img src="./img/a-biotech_brand.png" alt="brand a-biotech" />
+            </div>
+
+            <div id="liebherr-logo" class="logo">
+              <img src="./img/liebherr_brand.png" alt="brand liebherr" />
+            </div>
+          </div>
+
+          <img src="./img/liebherr_labo_bar.jpg" alt="background image" />
+        </div>
+      </header>
+
+      <div id="welcome-screen" class="screen hidden" data-screen="WELCOME">
+        <h1 class="main-heading">Witaj w konkursie!</h1>
+        <p class="section-text">
+          Odpowiedź prawidłowo na 3 pytania dotyczące urządzeń
+          <strong>LIEBHERR</strong> aby wziąć udział w losowaniu profesjonalnej
+          zamrażarki laboratoryjnej.
+        </p>
+        <p id="loading-text">Ładowanie pytań...</p>
+        <button id="start-btn" class="btn next-btn" disabled>
+          Zacznij quiz
+        </button>
+      </div>
+
+      <div id="question-screen" class="screen hidden" data-screen="QUESTION">
+        <form id="question-form" class="question-form">
+          <fieldset>
+            <legend id="question-text" class="question"></legend>
+            <div id="options" class="options"></div>
+          </fieldset>
+
+          <button type="submit" id="question-btn" class="btn">
+            Następne pytanie
+          </button>
+        </form>
+      </div>
+
+      <div id="open-question-screen" class="screen" data-screen="OPEN_QUESTION">
+        <form id="open-question-form" class="question-form">
+          <fieldset>
+            <legend id="open-question-text" class="question"></legend>
+            <div class="form-group">
+              <textarea
+                name="description"
+                id="description"
+                rows="6"
+                required
+              ></textarea>
+              <label for="description"
+                ><span><i class="fa-solid fa-comment-dots"></i></span>Twoja
+                odpowiedź</label
+              >
+            </div>
+            <small class="error-message"></small>
+          </fieldset>
+
+          <button type="submit" id="open-question-btn" class="btn">
+            Zakończ quiz
+          </button>
+        </form>
+      </div>
+
+      <div id="contact-screen" class="screen hidden" data-screen="CONTACT">
+        <div class="contact">
+          <h2 class="section-title">Pozostaw kontakt do siebie</h2>
+          <form id="contact-form" class="form" novalidate>
+            <div class="form-group">
+              <input
+                type="text"
+                id="first-name"
+                name="first-name"
+                required
+                placeholder=" "
+              />
+              <label for="first-name"
+                ><span><i class="fa-solid fa-user"></i></span>Imię</label
+              >
+              <small class="error-message"></small>
+            </div>
+            <div class="form-group">
+              <input
+                type="text"
+                id="last-name"
+                name="last-name"
+                required
+                placeholder=" "
+              />
+              <label for="last-name"
+                ><span><i class="fa-solid fa-address-card"></i></span
+                >Nazwisko</label
+              >
+              <small class="error-message"></small>
+            </div>
+
+            <div class="form-group span-all">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder=" "
+              />
+              <label for="email"
+                ><span><i class="fa-solid fa-envelope"></i></span>Email</label
+              >
+              <small class="error-message"></small>
+            </div>
+
+            <div class="form-group">
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                pattern="[0-9]{9}"
+                maxlength="9"
+                inputmode="numeric"
+                required
+                placeholder=" "
+              />
+              <label for="phone"
+                ><span><i class="fa-solid fa-phone"></i></span>Tel.</label
+              >
+              <small class="error-message"></small>
+            </div>
+
+            <div class="gdpr-group span-all">
+              <input type="checkbox" id="gdpr" name="gdpr" required />
+              <label for="gdpr"
+                >Zgadzam się z regulaminem konkursu i polityką
+                prywatności</label
+              >
+              <small class="error-message"></small>
+
+              <div class="gdpr-pdf-link">
+                <a
+                  href="./regulamin.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-file-pdf"></i> Regulamin konkursu
+                </a>
+              </div>
+            </div>
+
+            <button type="submit" class="btn next-btn">
+              Wyślij<span><i class="fa-solid fa-paper-plane"></i></span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div id="result-screen" class="screen hidden" data-screen="RESULT">
+        <div class="result">
+          <h2 class="section-title">Dziękujemy za udział w konkursie!</h2>
+          <p id="result" class="section-text text-left"></p>
+          <p id="win-text" class="section-text text-left"></p>
+          <div class="icon-wrapper">
+            <img src="./img/confetti.png" alt="confetti icon" />
+          </div>
+
+          <button id="restart-btn" class="btn">Rozpocznij ponownie</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

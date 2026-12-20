@@ -1,0 +1,16 @@
+{
+  "name": "trades_quiz",
+  "version": "1.0.0",
+  "description": ":root {\r   /*.................Typography...............*/\r   --font-family-base: \"Poppins\", sans-serif;",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "http-proxy-middleware": "^3.0.5"
+  }
+}
