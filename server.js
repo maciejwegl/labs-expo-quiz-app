@@ -1,24 +1,34 @@
-const express = require("express");
-const { createProxyMiddleware } = require("http-proxy-middleware");
-const path = require("path");
+import express from "express";
+import { createProxyMiddleware } from "http-proxy-middleware";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const app = express();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const apiTarget = process.env.QUIZ_API_TARGET;
 
-// Proxy dla wszystkich wywołań /api/... na produkcyjny backend
+if (!apiTarget) {
+  throw new Error(
+    "Set QUIZ_API_TARGET to a local or staging PHP API URL before starting the dev server.",
+  );
+}
+
 app.use(
   "/api",
   createProxyMiddleware({
-    target: "https://www.a-biotech.pl/quiz/api",
+    target: apiTarget,
     changeOrigin: true,
     secure: true,
     pathRewrite: { "^/api": "" }, // /api/get_questions.php → get_questions.php
   }),
 );
 
-// Serwowanie statycznych plików frontendu
-app.use(express.static(path.join(__dirname, "public")));
+const sendIndex = (_req, res) => res.sendFile(path.join(__dirname, "index.html"));
 
-// Uruchom serwer na porcie 3000
+app.get("/", sendIndex);
+app.get("/index.html", sendIndex);
+app.use("/assets", express.static(path.join(__dirname, "assets")));
+
 app.listen(3000, () => {
   console.log("Dev server running at http://localhost:3000");
 });

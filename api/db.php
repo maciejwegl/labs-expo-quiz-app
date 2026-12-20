@@ -1,6 +1,6 @@
 <?php
 
-require_once(__DIR__ . '/../config/config.php');
+require_once dirname(__DIR__, 4) . '/private/private_quiz/config.php';
 
 try {
     

@@ -33,7 +33,7 @@ async function loadQuestions() {
     if (loadingText) loadingText.style.display = "block";
     if (startBtn) startBtn.disabled = true;
 
-    const res = await fetch("/api/get_questions.php");
+    const res = await fetch("./api/get_questions.php");
     const data = await res.json();
 
     if (!data.closed_questions || !data.open_question) {
@@ -72,7 +72,7 @@ async function submitQuiz() {
     },
   };
   try {
-    const res = await fetch("/api/submit.php", {
+    const res = await fetch("./api/submit.php", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -275,7 +275,7 @@ function restartQuiz() {
 
 async function checkScore() {
   try {
-    const res = await fetch("/api/check_score.php", {
+    const res = await fetch("./api/check_score.php", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ answers: state.answers }),

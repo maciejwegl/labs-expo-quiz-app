@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require 'config_admin.php';
+require dirname(__DIR__, 4) . '/private/private_quiz/config.admin.php';
 
 $sql = "
 SELECT id, first_name, last_name, email, phone, open_answer, score, created_at

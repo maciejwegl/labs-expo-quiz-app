@@ -58,7 +58,7 @@ try {
     ]);
 
     if (!$success) {
-        // Jeśli INSERT się nie powiódł
+        // If wrong INSERT
         $errorInfo = $stmt->errorInfo();
         die(json_encode([
             "error" => "Failed to save submission",
@@ -70,7 +70,7 @@ try {
     die(json_encode(["error" => "Database error during submission", "details" => $e->getMessage()]));
 }
 
-// Zwrócenie wyniku quizu
+// Quiz result
 echo json_encode([
     'success' => true,
     'score' => $score
